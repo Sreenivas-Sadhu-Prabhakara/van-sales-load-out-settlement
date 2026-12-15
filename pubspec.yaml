@@ -1,0 +1,39 @@
+name: van_settle
+description: "Van sales load-out and day-end settlement: stock loaded vs sold vs returned vs counted, and cash vs credit vs billed. Offline, on-device."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Each of these does something the app cannot do itself; see the README.
+  crypto: ^3.0.7             # SHA-256 for the hash-chained day book
+  shared_preferences: ^2.5.6 # keep the book on the device
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  # Roboto is bundled from the Flutter SDK (with its Apache-2.0 licence) so the
+  # app never asks a font CDN for a glyph. Registered under the family name
+  # "Roboto" on purpose: the engine falls back to a fetched font when the
+  # family it is asked for is not the one it has. See README > Network.
+  fonts:
+    - family: Roboto
+      fonts:
+        - asset: assets/fonts/Roboto-Regular.ttf
+        - asset: assets/fonts/Roboto-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Roboto-Bold.ttf
+          weight: 700
+
+  assets:
+    - assets/fonts/Roboto_LICENSE.txt

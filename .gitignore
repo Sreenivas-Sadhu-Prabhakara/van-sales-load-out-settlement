@@ -1,0 +1,8 @@
+.DS_Store
+/build/
+/web/
+.dart_tool/
+.flutter-plugins*
+*.iml
+.idea/
+.tmp/

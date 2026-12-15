@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Van Settle &mdash; van sales load-out and day-end settlement &middot; Open MSME</title>
+<meta name="description" content="Free offline app for FMCG sub-distributors running cash and delivery vans: load the van by SKU, bill each outlet from van stock as cash, credit or free goods, and settle the day on two reconciliations at once - stock against the physical count, and cash against what was billed and handed over. Append-only, hash-chained book. All data stays on the phone.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Van Settle: two reconciliations, and both have to close">
+<meta property="og:description" content="Loaded minus sold minus returned minus broken against the count at the back of the van, and cash plus credit against the billed value. A day that ties on stock and is short on cash is not a settled day.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<script src="assets/theme-init.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <span class="dot"></span>
+      <b>Open MSME</b>
+      <span class="tag">van settlement</span>
+    </a>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" data-themer type="button">Theme</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Retail &amp; distribution &middot; India + Philippines</div>
+      <h1>Van Settle: two reconciliations, and both of them have to close</h1>
+      <p class="lede">A van goes out loaded, sells all day from its own stock, and comes back with cash, credit notes, breakages and returns. <strong>There are two settlements, not one</strong>: the stock has to tie to the count at the back of the van, and the money has to tie to what was billed and what was handed in. A sheet that closes one and leaves the other alone hides exactly the shortage it was written to find.</p>
+      <div class="who">
+        <span class="pill">FMCG sub-distributors, wholesalers and DSD van salesmen</span>
+        <span class="pill reg">On-device only</span>
+        <span class="pill reg">Append-only book</span>
+        <span class="pill reg">Works with no signal</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="card">
+      <div class="prose">
+        <h2>What it does</h2>
+        <p>In the morning the van is loaded by SKU, in the unit the salesman counts in &mdash; pieces, cases, bottles, packets. Through the day each outlet is billed from van stock, on the phone, at the counter: lines at the price list's price, <strong>cash</strong> actually taken, <strong>credit</strong> extended, and <strong>free goods</strong> given away on a scheme. At the depot the unsold stock is handed back, breakages are written off, the van is physically counted and the cash is handed to the cashier.</p>
+        <p>From those rows the app works out, side by side:</p>
+        <ol class="steps">
+          <li><strong>Stock, per SKU:</strong> loaded &minus; sold &minus; free goods &minus; returned &minus; broken = what should still be on the van, against what was counted.</li>
+          <li><strong>Money:</strong> billed value = cash taken + credit extended, bill by bill; and the cash the salesman should be holding against the cash he handed over.</li>
+        </ol>
+        <p>Every gap names the SKU or the bill, both figures, and <strong>how the expectation was arrived at</strong> &mdash; &ldquo;loaded 120 pcs &minus; sold 86 &minus; free 4 &minus; returned 20 &minus; broken 2 = 8 pcs expected; counted 6 pcs; short 2 pcs&rdquo; &mdash; because this figure may come out of the salesman's pay and he has to be able to check it.</p>
+
+        <h3>A worked example</h3>
+        <p>Van KA&#8209;01&#8209;AB&#8209;1234 goes out with <strong>120 pcs</strong> of glucose biscuit at INR 10 and <strong>24 btl</strong> of cola at INR 65.</p>
+        <ol class="steps">
+          <li>Bill B&#8209;1, Sri Lakshmi Stores: 40 pcs, INR 400 billed, INR 400 cash.</li>
+          <li>Bill B&#8209;2, Ganesh Kirana: 50 pcs, INR 500 billed, INR 300 cash and <strong>INR 200 on credit</strong>.</li>
+          <li>Bill B&#8209;3, Mini Mart: <strong>4 pcs free</strong> on a scheme. Stock moves; nothing is billed.</li>
+          <li>INR 450 collected from another shop against <strong>last week's</strong> bill. Cash in hand, but not today's sale.</li>
+          <li>2 pcs broken (a crate went off the tailboard), 20 pcs returned to the depot, and the van counted: <strong>6 pcs</strong> of biscuit. Nobody counts the cola.</li>
+          <li>INR 1,100 handed to the cashier.</li>
+        </ol>
+        <p>The sheet says the day is <strong>not settled</strong>, and names three reasons:</p>
+        <ul class="steps">
+          <li><strong>Biscuit is 2 pcs short.</strong> 120 &minus; 86 sold &minus; 4 free &minus; 20 returned &minus; 2 broken = 8 expected; 6 counted.</li>
+          <li><strong>Cola was never counted.</strong> It reads <em>Not counted</em>, never &ldquo;0 variance&rdquo; and never a tick.</li>
+          <li><strong>Cash is INR 50 short.</strong> INR 700 cash on today's bills + INR 450 collected on an earlier bill = INR 1,150 in hand; INR 1,100 handed over.</li>
+        </ul>
+        <p>Note what the credit did <em>not</em> do: the INR 200 on bill B&#8209;2 never appears in the cash tally, and the bill still accounts for itself in full (300 + 200 = 500). And the free goods emptied the van of 4 pcs while billing nothing &mdash; which is why they are counted apart from sales on the stock side and shown as units, not money, on the money side.</p>
+
+        <h2>Who it&rsquo;s for</h2>
+        <p>FMCG sub-distributors and wholesalers running cash and delivery vans (DSD), where the salesman sells and delivers from van stock on the spot &mdash; and the salesman himself, whose pay is what a shortage comes out of. In India and the Philippines, on a cheap phone, in the market, with no signal.</p>
+        <p><strong>Offline is the normal case here</strong>, not a fallback. Everything is computed on the device, nothing is ever shown as synced, and the day's settlement is worked out in the salesman's hand before he reaches the depot.</p>
+
+        <h2>Why both reconciliations, always</h2>
+        <p>Stock tying tells you nothing about the cash: every piece can be accounted for while the bag is three thousand short, because a credit sale, a collection against an old bill and a free case all move stock and money differently. Cash tying tells you nothing about the stock: a salesman can hand in exactly what he billed and still be twenty cases light. So the app computes both, shows them beside each other, and <strong>refuses to call a day settled while either has a gap, or while anything on the van was never counted.</strong></p>
+        <p>There is deliberately <strong>no tolerance setting</strong>. A tolerance is how a shortage becomes invisible: every gap is shown, however small, and the judgement is left to the people settling the day.</p>
+
+        <h2>&ldquo;Not counted&rdquo; is not &ldquo;no variance&rdquo;</h2>
+        <p>An SKU with no physical count against it reads <strong>Not counted</strong> and has no variance at all, because none can be worked out. A van nobody counted cannot settle clean. A count of <strong>zero</strong>, on the other hand, is a real count and ties if the book expected zero. And a count taken <em>before</em> a later sale or breakage was written up is marked <strong>stale</strong> even when the arithmetic happens to tie, because that tally proves nothing &mdash; count it again.</p>
+
+        <h2>The book is the evidence</h2>
+        <p>A shortage dispute is settled with this book, so it is <strong>append-only</strong>. There is no edit path and no delete path anywhere in the app, and a test fails the build if one ever appears. A mistake is corrected by appending a row that names the row it supersedes <em>and says why</em>; both rows stay, both keep their seals, and the sums follow the correction. Nothing can be back-dated: the recording time comes from the device clock, what the salesman asserts about when a sale happened is a separate field beside it, and a row written more than two hours after the event it describes is marked <strong>written up late</strong>.</p>
+        <p>The book is hash-chained with SHA&#8209;256 (the <code>crypto</code> package). Each row's hash covers the previous row's hash and the row's own canonical form, so changing, reordering or removing any past row breaks every hash after it, and the app's chain check names the row where the break starts. The canonical form is a JSON array whose first element is a <strong>version tag</strong> (<code>vanbook-entry-v1</code>) stored on every row, so a later version can add a field without making existing books read as tampered with. The last row's hash is shown as a seal. A test proves the check by editing a quantity in a stored book and reading it back.</p>
+
+        <h2>Money and quantities</h2>
+        <p>Every amount is a whole number of <strong>minor units</strong> &mdash; paise or centavos &mdash; in an integer, with the currency written out as <code>INR</code> or <code>PHP</code> beside it. <strong>The app never rounds.</strong> A line's value is quantity times unit price, both integers; a bill is the sum of its lines; nothing is divided. The only place a decimal can arrive is the keyboard, and an amount with a third decimal place is <strong>refused, not rounded</strong>. Quantities are whole units of one named unit, and the unit never leaves the figure.</p>
+        <p><strong>Units are never converted.</strong> The app does not know how many pieces are in your case or how many sachets are in your packet &mdash; that is the brand's business and it changes with every pack change. Declare each SKU in the unit you count on the van, and load, sell, return and count in that unit. An SKU that turns up under two units is reported as a fault, not added up.</p>
+
+        <h2>Build &amp; run</h2>
+        <p>Flutter 3.44 or newer. The repository holds no platform folders and no build output, so add the platform you want first:</p>
+<pre><code>git clone https://github.com/sreenivas-sadhu-prabhakara/van-sales-load-out-settlement.git
+cd van-sales-load-out-settlement
+
+flutter pub get
+flutter test                # both reconciliations, the chain, the money rules, the screens
+flutter analyze
+
+flutter create --platforms=android .   # or ios
+flutter run                            # on a connected phone
+flutter build apk --release</code></pre>
+        <p><strong>No web build is published, and the app makes no network calls at all.</strong> Roboto is bundled from the Flutter SDK with its Apache&#8209;2.0 licence and registered under the family name <code>Roboto</code>, so the engine never asks a font CDN for it; the app's own text is held to plain ASCII by a test, because Flutter on the web fetches a fallback font <em>per character</em> for anything outside the bundled font &mdash; one em dash is enough. If you build for the web yourself, self-host CanvasKit (<code>--no-web-resources-cdn</code>) and check your browser's network tab before trusting the promise. This page you are reading is a hand-written static page, not a Flutter build: it loads its own stylesheet and script and nothing else, and that was checked in a headless browser &mdash; zero external requests, zero console errors.</p>
+
+        <h2>Where this tool stops, and which one takes over</h2>
+        <p>This one owns <strong>the van: the load-out and the day-end settlement</strong>. Three neighbouring tools in Open MSME own the work on either side of it, and none of them overlaps:</p>
+        <ul class="steps">
+          <li><a href="https://sreenivas-sadhu-prabhakara.github.io/beatbook-route-secondary-sales/">Beatbook &mdash; route and secondary sales</a>: the beat plan and the outlet-by-outlet secondary sales history, before anything is loaded.</li>
+          <li><a href="https://sreenivas-sadhu-prabhakara.github.io/commission-agent-consignment-ledger/">Commission agent consignment ledger</a>: goods held on consignment for somebody else, where the stock is not yours and the money is a commission.</li>
+          <li><a href="https://sreenivas-sadhu-prabhakara.github.io/rider-cod-remittance-reconciler-gcash/">Rider COD remittance reconciler (GCash)</a>: a delivery rider remitting cash and e-wallet collections against parcels he did not sell.</li>
+        </ul>
+
+        <h2>What it stores, and who can read it</h2>
+        <p>One JSON document in the app's own storage, on one phone, and nowhere else: the price list and every row ever written. It holds <strong>outlet names and what each of them owes</strong>, which is commercial information about somebody else's shop. Anybody who can unlock that phone and open the app can read all of it. Lock the phone. Nothing is uploaded, nothing is sent anywhere, and a test asserts that nothing in the app opens a socket.</p>
+        <p>There is no account, no server, no sync and no backup. Copy the book out as CSV now and then &mdash; that is the only backup, and you have to remember to take it.</p>
+      </div>
+
+      <h2>Features</h2>
+      <div class="featgrid">
+        <div class="feat">
+          <h3>Two reconciliations, side by side</h3>
+          <p>Stock against the count, money against the bills and the handover. The day closes only when both do, and the sheet says which side is open.</p>
+        </div>
+        <div class="feat">
+          <h3>Cash, credit and free goods kept apart</h3>
+          <p>Credit extended never touches the cash tally. Free goods move stock and bill nothing. A collection against an old bill is cash in hand but not today's sale.</p>
+        </div>
+        <div class="feat">
+          <h3>Every variance shows its working</h3>
+          <p>The SKU, the expected figure, the counted figure and the subtraction that produced the expectation &mdash; checkable by the salesman whose pay it may come out of.</p>
+        </div>
+        <div class="feat">
+          <h3>Uncounted is its own state</h3>
+          <p>No count means no variance, never a tick. A missing SKU on the count sheet keeps the day open, and a stale count is flagged even when it ties.</p>
+        </div>
+        <div class="feat">
+          <h3>Part-paid and all-credit days</h3>
+          <p>A bill paid 300 in cash and 200 on credit accounts for itself. A bill paid 300 against 500 billed does not, and says so by name.</p>
+        </div>
+        <div class="feat">
+          <h3>Append-only, hash-chained</h3>
+          <p>No edit, no delete, no back-dating. Corrections supersede and carry a reason; both rows stay. The chain check names the row where a break starts.</p>
+        </div>
+        <div class="feat">
+          <h3>Credit book by outlet</h3>
+          <p>What each shop owes, replayed across runs from credit extended less cash collected. An overpaid outlet is shown, not hidden &mdash; it usually means a bill nobody wrote up.</p>
+        </div>
+        <div class="feat">
+          <h3>Nothing leaves the phone</h3>
+          <p>The settlement sheet and the whole book with every hash copy to the clipboard, for you to paste where you like. No account, no server, no sync.</p>
+        </div>
+      </div>
+
+      <div class="note">
+        <p><strong>What this app does not do.</strong> It does <strong>not print or file anything statutory</strong>: there is no prescribed form for a van load-out sheet or a day-end settlement, so the CSV layout and the sheet are <strong>this tool&rsquo;s own</strong> and must be checked against what your distributor or auditor actually asks for. It does <strong>not raise a tax invoice</strong> and makes no GST or VAT calculation; the bill number is the one you wrote on the outlet&rsquo;s copy. It does <strong>not convert between units</strong>. It does <strong>not take back expired or damaged stock from an outlet</strong> &mdash; a market return goes back through the depot, not through this book. It does <strong>not price a stock variance</strong>; it states quantities. It does <strong>not prove a count was right</strong>, only that a row has not been changed since it was written.</p>
+        <p>There is <strong>no cloud sync and no backend</strong>. The book lives on one phone, so the depot cannot open it on another one, two people cannot keep it at once, and there is <strong>no automatic backup</strong> &mdash; if the phone is lost, wiped or reset, the day goes with it. The manual CSV copy is the only backup.</p>
+        <p>The settlement is only as good as the rows that were written. A sale nobody wrote up will show as stock short, and the app cannot tell you which it was.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME &middot; open-source tool for MSMEs in India &amp; the Philippines &middot; MIT</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>
